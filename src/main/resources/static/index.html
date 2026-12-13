@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ритм · Трекер привычек</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <strong class="brand">
+        <svg viewBox="0 0 34 32" width="32" height="30" aria-hidden="true">
+          <path d="M4 27 9 5M12 27 17 5M20 27 25 5" stroke="currentColor" stroke-width="3.6"/>
+          <path d="M1 22 33 10" stroke="#2559dc" stroke-width="3.6"/>
+        </svg>Ритм
+      </strong>
+      <nav aria-label="Разделы">
+        <button id="weekTab" aria-pressed="true">Привычки</button>
+        <button id="statsTab" aria-pressed="false">Статистика</button>
+      </nav>
+      <time id="dateLabel"></time>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading intro">
+      <h1 id="pageTitle">Моя неделя</h1>
+      <button class="primary" id="newHabit">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.7"/></svg>
+        Добавить<span> привычку</span>
+      </button>
+    </div>
+    <div id="daily" hidden>
+      <span id="summary" aria-live="polite"></span>
+      <div id="progress" aria-hidden="true"></div>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <section id="week">
+      <div class="toolbar">
+        <div class="arrows">
+          <button id="previous" aria-label="Предыдущая неделя">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
+          </button>
+          <button id="next" aria-label="Следующая неделя">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
+        </div>
+        <h2 id="period">Неделя</h2>
+        <button id="current">Сегодня</button>
+        <div class="filters">
+          <div class="field">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.5 4.5"/></svg>
+            <input type="search" id="search" placeholder="Поиск" aria-label="Поиск по названию">
+          </div>
+          <div class="field">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>
+            <select id="category" aria-label="Фильтр по категории"><option value="">Все категории</option></select>
+          </div>
+        </div>
+      </div>
+      <table aria-label="Отметки за неделю"><thead id="days"></thead><tbody id="rows"></tbody></table>
+      <div id="empty" hidden>
+        <h3 id="emptyTitle"></h3>
+        <p id="hint"></p>
+        <div id="suggestions"></div>
+      </div>
+    </section>
+    <section id="stats" hidden>
+      <h2>Отметки за последние 4 недели</h2>
+      <div id="chart"></div>
+      <h2>История выполнения</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="formTitle">
+    <form id="form">
+      <div class="heading"><h2 id="formTitle"></h2><button class="close" type="button" aria-label="Закрыть">×</button></div>
+      <label>Название<input name="name" required maxlength="80" placeholder="Например, читать 20 минут"></label>
+      <label>Категория<input name="category" required maxlength="40" list="categories" placeholder="Здоровье, учёба, отдых"></label>
+      <datalist id="categories"></datalist>
+      <label>Дней в неделю<input type="number" min="1" max="7" required name="weeklyTarget"></label>
+      <label>Теги<input name="tags" placeholder="До трёх тегов через запятую"></label>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" id="delete">Удалить</button><button class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Удалить привычку?</h2>
+    <p id="question"></p><p class="error" role="alert"></p>
+    <div class="actions"><button id="cancel">Отмена</button><button id="accept">Удалить</button></div>
+  </dialog>
+</body>
+</html>

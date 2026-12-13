@@ -31,7 +31,7 @@ public final class DefaultHabitService implements HabitService {
   }
 
   @Override
-  public Habit create(HabitDetails details) {
+  public synchronized Habit create(HabitDetails details) {
     Habit habit = new Habit(UUID.randomUUID(), details, Set.of());
     ensureUnique(habit);
     repository.save(habit);
@@ -39,7 +39,7 @@ public final class DefaultHabitService implements HabitService {
   }
 
   @Override
-  public Habit update(UUID id, HabitDetails details) {
+  public synchronized Habit update(UUID id, HabitDetails details) {
     Habit updated = requireHabit(id).withDetails(details);
     ensureUnique(updated);
     repository.save(updated);
@@ -47,9 +47,9 @@ public final class DefaultHabitService implements HabitService {
   }
 
   @Override
-  public void delete(UUID id) {
+  public synchronized void delete(UUID id) {
     if (!repository.deleteById(id)) {
-      throw new IllegalArgumentException("Привычка не найдена.");
+      throw new HabitNotFoundException();
     }
   }
 
@@ -75,7 +75,7 @@ public final class DefaultHabitService implements HabitService {
   }
 
   @Override
-  public Habit setCompleted(UUID id, LocalDate date, boolean completed) {
+  public synchronized Habit setCompleted(UUID id, LocalDate date, boolean completed) {
     Objects.requireNonNull(date, "date");
     if (date.isAfter(LocalDate.now(clock))) {
       throw new IllegalArgumentException("Нельзя отмечать будущую дату.");
@@ -97,9 +97,7 @@ public final class DefaultHabitService implements HabitService {
   }
 
   private Habit requireHabit(UUID id) {
-    return repository
-        .findById(id)
-        .orElseThrow(() -> new IllegalArgumentException("Привычка не найдена."));
+    return repository.findById(id).orElseThrow(HabitNotFoundException::new);
   }
 
   private void ensureUnique(Habit candidate) {
